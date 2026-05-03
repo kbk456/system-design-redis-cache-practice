@@ -35,20 +35,20 @@
 
 ```mermaid
 flowchart TD
-    Client["🖥️ 클라이언트\n(curl / 브라우저)"]
+    Client["클라이언트<br/>(curl / 브라우저)"]
 
     subgraph Docker["Docker Compose Network"]
-        API["⚙️ Node.js Express API\n(포트 3000)"]
-        Redis["🟥 Redis\n(포트 6379)\nTTL: 30초"]
-        MockDB["🗄️ Mock DB\n(코드 내부 객체)"]
+        API["Node.js Express API<br/>(포트 3000)"]
+        Redis["Redis<br/>(포트 6379)<br/>TTL: 30초"]
+        MockDB["Mock DB<br/>(코드 내부 객체)"]
     end
 
-    Client -- "GET /users/:id" --> API
-    API -- "1. 캐시 조회" --> Redis
-    Redis -- "2a. Cache Hit → 즉시 응답" --> API
-    API -- "2b. Cache Miss → DB 조회" --> MockDB
-    MockDB -- "3. 결과 반환" --> API
-    API -- "4. Redis에 저장 (TTL 30초)" --> Redis
+    Client -->|"GET /users/:id"| API
+    API -->|"1. 캐시 조회"| Redis
+    Redis -->|"2a. Cache Hit"| API
+    API -->|"2b. Cache Miss"| MockDB
+    MockDB -->|"3. 결과 반환"| API
+    API -->|"4. Redis 저장"| Redis
 ```
 
 ---
